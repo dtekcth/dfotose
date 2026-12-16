@@ -30,7 +30,7 @@ docker compose up --build -d
 docker compose exec -it mongo mongo
 use dfotose
 db.usereligibleforroles.insert({ cid: '<ditt cid>', role: 'Admin' })
-# exit:a ur databasen nu
+exit # gå ur databas-shellet
 
 # stoppa dfoto-containern så den kan köras lokalt
 docker compose stop dfotose
