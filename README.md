@@ -17,9 +17,7 @@ db.usereligibleforroles.insert({ cid: '<ditt cid>', role: 'Admin' })
 
 ## Kör lokalt
 
-Installera node och gulp.
-
-OBS: Login fungerar endast i container pga Kerberosconfig.
+Installera node, gulp och krb5. Kör sen:
 
 ```bash
 # använd config för server lokalt
