@@ -3,8 +3,8 @@
 ## Kör i container
 
 ```bash
-# använd exempelconfig
-cp src/config/config.yml.sample src/config/config.yml
+# använd config för server i container
+cp src/config/config.yml.docker src/config/config.yml
 
 # starta containers
 docker compose up --build -d
@@ -19,10 +19,17 @@ db.usereligibleforroles.insert({ cid: '<ditt cid>', role: 'Admin' })
 
 Installera node och gulp.
 
-OBS: Login fungerar endast i container eftersom varken Kerberos eller databasen körs med detta.
+OBS: Login fungerar endast i container pga Kerberosconfig.
 
 ```bash
-cp src/config/config.yml.sample src/config/config.yml
+# använd config för server lokalt
+cp src/config/config.yml.local src/config/config.yml
+# kör alla containers
+docker compose up --build -d
+# stoppa dfoto-containern så den kan köras lokalt
+docker compose stop dfotose
+
+# installera och kör lokalt
 npm install
 gulp server:build
 gulp

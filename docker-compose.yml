@@ -6,7 +6,7 @@ services:
     environment:
       - NODE_ENV=production
     ports:
-      - 127.0.0.1:4000:4000
+      - 4000:4000
     volumes:
       - ./storage:/dfotose/storage
       - ./uploaded-images:/dfotose/uploaded-images
@@ -22,10 +22,14 @@ services:
     container_name: dfotose-redis
     image: "redis:8.2.2-alpine"
     restart: unless-stopped
+    ports:
+      - 6379:6379
   mongo:
     container_name: dfotose-mongodb
     restart: unless-stopped
     image: "mongo:4.2.24"
+    ports:
+      - 27017:27017
     environment:
       - MONGO_DATA_DIR=/data/db
     volumes:
