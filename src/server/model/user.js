@@ -18,10 +18,8 @@ const userSchema = new Schema({
 });
 
 // Update updated_at parameter
-userSchema.pre('save', function (next) {
+userSchema.pre('save', function () {
   this.updated_at = new Date();
-
-  next();
 });
 
 const User = mongoose.model('User', userSchema);
