@@ -1,93 +1,40 @@
 # DFotos hemsida
 
-*Versionsnummer*: v1
-
-Detta är koden till Datateknologsektionens fotoförenings, hemsida.
-
-För att få inloggning(kerberos) att fungera i fixa krb5.conf såhär: <http://dtek.se/wiki/Main/Kerberos>.
-Detta behöver endast göras server-side.
-
-## Requirements
-
-Installera
-
-* node/nodejs
-* gulp
-* kerberos config
-
-## Fetch & Build
+## Kör i container
 
 ```bash
-$> git clone https://github.com/dtekcth/dfotose
-$> cd dfotose
-$> npm install
-...
-$> cp src/config/config.yml{.sample,}
-$> vim src/config/config.yml
-...
-$> gulp server:build
-$> gulp
-...
-```
+# använd exempelconfig
+cp src/config/config.yml.sample src/config/config.yml
 
-Besök sidan på <http://localhost:4000/> . När du ändrar i koden laddar den om sig själv by default.
+# starta containers
+docker compose up --build -d
 
-## Docker
-
-Du kan lätt få upp sidan genom att använda docker.
-
-Först behöver du klona repot, och skapa en config-fil, se till att ändra session-secret till något gött
-och bra långt!
-
-```bash
-$> git clone https://github.com/dtekcth/dfotose
-$> cd dfotose
-...
-$> cp src/config/config.yml{.sample,}
-$> vim src/config/config.yml
-...
-```
-
-När du satt upp det behöver du installera både `docker` och `docker-compose`, googla om du inte vet hur.
-Efter detta är det lätt att slänga igång sidan:
-
-```bash
-$> docker-compose build
-...
-```
-
-För att starta sidan i en produktionsmiljö, kör:
-
-```bash
-$> make up-prod
-...
-```
-
-För att starta den i en utvecklingsmiljö, kör:
-
-```bash
-$> make up-dev
-...
-```
-
-Sidan borde starta tillsammans med mongodb och redis i bakgrunden. Om det är en
-första gången setup (vilket det oftast är, annars ändra `docker-compose.yml`
-till att peka mot andra docker containers) så behöver du ge en första person
-admin access på sidan. Gör detta genom att öppna en mongo-client (e.g. `docker
-exec -it dfotose_mongo_1 mongo`) och sedan köra följande kommandon:
-
-```plain
+# lägg till adminkonto
+docker compose exec -it mongo mongo
 use dfotose
 db.usereligibleforroles.insert({ cid: '<ditt cid>', role: 'Admin' })
 ```
 
-Sidan exponeras på port 4000 by default, vilket går att ändra i `docker-compose.yml`.
+## Kör lokalt
+
+Installera node och gulp.
+
+OBS: Login fungerar endast i container eftersom varken Kerberos eller databasen körs med detta.
+
+```bash
+cp src/config/config.yml.sample src/config/config.yml
+npm install
+gulp server:build
+gulp
+```
+
+Besök sidan på <http://localhost:4000/> . När du ändrar i koden laddar den om sig själv by default.
 
 ## REST api
 
 DFoto har ett öppet rest-liknande api för att kunna hämta bilder och gallerier. All data returneras formaterad som json.
 
-**notera**: alla paths prefixas med ett versionsnummer. Se versionsnummret i readme-filen.
+**notera**: alla paths prefixas med ett versionsnummer (nu v1)
 
 > Exempel: /gallery => /v1/gallery
 

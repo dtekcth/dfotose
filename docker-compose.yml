@@ -17,6 +17,7 @@ services:
     depends_on:
       - mongo
       - redis
+    command: "npm run dev" # note: different from prod (set in Dockerfile)
   redis:
     container_name: dfotose-redis
     image: "redis:8.2.2-alpine"

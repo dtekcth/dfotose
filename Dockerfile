@@ -26,7 +26,8 @@ COPY . .
 # Build the app
 RUN npm run build
 
-RUN sh setup-kerberos.sh
+# Add kerberos config
+COPY krb5.conf /etc/krb5.conf
 
 ENV NODE_ENV=production
 
