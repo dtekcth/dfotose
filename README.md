@@ -1,14 +1,13 @@
-DFotos hemsida
-===============
+# DFotos hemsida
 
 *Versionsnummer*: v1
 
 Detta är koden till Datateknologsektionens fotoförenings, hemsida.
 
-För att få inloggning(kerberos) att fungera i fixa krb5.conf såhär: http://dtek.se/wiki/Main/Kerberos.
+För att få inloggning(kerberos) att fungera i fixa krb5.conf såhär: <http://dtek.se/wiki/Main/Kerberos>.
 Detta behöver endast göras server-side.
 
-### Requirements
+## Requirements
 
 Installera
 
@@ -16,7 +15,7 @@ Installera
 * gulp
 * kerberos config
 
-### Fetch & Build
+## Fetch & Build
 
 ```bash
 $> git clone https://github.com/dtekcth/dfotose
@@ -31,10 +30,9 @@ $> gulp
 ...
 ```
 
-Besök sidan på http://localhost:4000/ . När du ändrar i koden laddar den om sig själv by default.
+Besök sidan på <http://localhost:4000/> . När du ändrar i koden laddar den om sig själv by default.
 
-
-### Docker
+## Docker
 
 Du kan lätt få upp sidan genom att använda docker.
 
@@ -78,23 +76,20 @@ till att peka mot andra docker containers) så behöver du ge en första person
 admin access på sidan. Gör detta genom att öppna en mongo-client (e.g. `docker
 exec -it dfotose_mongo_1 mongo`) och sedan köra följande kommandon:
 
-```
+```plain
 use dfotose
 db.usereligibleforroles.insert({ cid: '<ditt cid>', role: 'Admin' })
 ```
 
 Sidan exponeras på port 4000 by default, vilket går att ändra i `docker-compose.yml`.
 
-
-### REST api
+## REST api
 
 DFoto har ett öppet rest-liknande api för att kunna hämta bilder och gallerier. All data returneras formaterad som json.
 
 **notera**: alla paths prefixas med ett versionsnummer. Se versionsnummret i readme-filen.
 
 > Exempel: /gallery => /v1/gallery
-
-
 
 | Method | Path                           | Description                                      |
 |--------|--------------------------------|--------------------------------------------------|
@@ -110,4 +105,3 @@ DFoto har ett öppet rest-liknande api för att kunna hämta bilder och gallerie
 | GET    | /image/:id/tags                | all the tags associated with an image            |
 | GET    | /image/tags/:name/search       | a list of images that contains a certain tag     |
 | GET    | /stats/photos                  | get the amount of pictures on the site           |
-
