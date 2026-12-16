@@ -17,7 +17,7 @@ db.usereligibleforroles.insert({ cid: '<ditt cid>', role: 'Admin' })
 
 ## Kör lokalt
 
-Installera node, gulp och krb5. Kör sen:
+Installera node, gulp och kinit (ubuntu: krb5-user, arch: krb5). Kör sen:
 
 ```bash
 # använd config för server lokalt
