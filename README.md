@@ -24,8 +24,16 @@ OBS: Login fungerar endast i container pga Kerberosconfig.
 ```bash
 # använd config för server lokalt
 cp src/config/config.yml.local src/config/config.yml
+
 # kör alla containers
 docker compose up --build -d
+
+# lägg till adminkonto
+docker compose exec -it mongo mongo
+use dfotose
+db.usereligibleforroles.insert({ cid: '<ditt cid>', role: 'Admin' })
+# exit:a ur databasen nu
+
 # stoppa dfoto-containern så den kan köras lokalt
 docker compose stop dfotose
 
