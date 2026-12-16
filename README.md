@@ -45,6 +45,14 @@ gulp
 
 Besök sidan på <http://localhost:4000/> . När du ändrar i koden laddar den om sig själv by default.
 
+För att upprepa efterföljande gånger:
+
+```bash
+docker compose up --build -d # starta alla containrar
+docker compose stop dfotose # stoppa dfoto-containern
+gulp # kör dfoto lokalt
+```
+
 ## REST api
 
 DFoto har ett öppet rest-liknande api för att kunna hämta bilder och gallerier. All data returneras formaterad som json.
